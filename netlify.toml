@@ -45,6 +45,7 @@
   force = true
 
 [[headers]]
-  for = "/*"
+  for = "/*.json"
   [headers.values]
-    X-Robots-Tag = "noindex, nofollow"
+    Access-Control-Allow-Origin = "*"
+    Cache-Control = "no-store"
