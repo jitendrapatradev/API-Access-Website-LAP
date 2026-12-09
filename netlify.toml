@@ -18,6 +18,19 @@
   status = 200
   force = true
 
+# Direct JSON endpoints (no HTML, no JavaScript) - best for ChatGPT
+[[redirects]]
+  from = "/export-json.json"
+  to = "https://latestaiprompts-article-generator-backend.onrender.com/api/public/export-json"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/export-index.json"
+  to = "https://latestaiprompts-article-generator-backend.onrender.com/api/public/export-index"
+  status = 200
+  force = true
+
 # Raw JSON proxy to the backend
 [[redirects]]
   from = "/raw/export-json"

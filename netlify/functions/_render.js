@@ -46,8 +46,7 @@ const html = (statusCode, body) => ({
 
 // Shown when the (sleeping) backend doesn't answer in time; auto-retries.
 const waking = (err) =>
-  html(
-    503,
+  html(200,
     page(
       'Loading data…',
       `<h1>Backend is waking up…</h1>
