@@ -1,0 +1,37 @@
+[build]
+  publish = "public"
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
+
+# Server-rendered pages (readable without JavaScript)
+[[redirects]]
+  from = "/export-json"
+  to = "/.netlify/functions/export-json"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/export-index"
+  to = "/.netlify/functions/export-index"
+  status = 200
+  force = true
+
+# Raw JSON proxy to the backend
+[[redirects]]
+  from = "/raw/export-json"
+  to = "https://latestaiprompts-article-generator-backend.onrender.com/api/public/export-json"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/raw/export-index"
+  to = "https://latestaiprompts-article-generator-backend.onrender.com/api/public/export-index"
+  status = 200
+  force = true
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
