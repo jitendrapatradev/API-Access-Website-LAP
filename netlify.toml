@@ -1,4 +1,6 @@
 [build]
+  # Skip Netlify builds when only the synced data/ folder changed
+  ignore = "git diff --quiet HEAD^ HEAD -- . ':!data'"
   publish = "public"
   functions = "netlify/functions"
 

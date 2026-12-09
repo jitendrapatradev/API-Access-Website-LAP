@@ -1,0 +1,45 @@
+name: Sync article data
+
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-data
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch live data from backend
+        run: |
+          set -e
+          mkdir -p data
+          BASE=https://latestaiprompts-article-generator-backend.onrender.com/api/public
+          for name in export-index export-json; do
+            curl -fsS --retry 6 --retry-delay 20 --retry-all-errors --max-time 90 \
+              "$BASE/$name" -o "data/$name.tmp"
+            # validate it is a JSON array before replacing the old file
+            python3 -c "import json,sys; d=json.load(open('data/$name.tmp')); assert isinstance(d,list) and len(d)>0"
+            python3 -c "import json; d=json.load(open('data/$name.tmp')); json.dump(d, open('data/$name.json','w'), indent=2, ensure_ascii=False)"
+            rm "data/$name.tmp"
+          done
+
+      - name: Commit if changed
+        run: |
+          git config user.name "data-sync-bot"
+          git config user.email "data-sync-bot@users.noreply.github.com"
+          git add data
+          if git diff --cached --quiet; then
+            echo "No changes"
+          else
+            git commit -m "chore: sync article data"
+            git push
+          fi
