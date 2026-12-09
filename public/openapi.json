@@ -1,0 +1,79 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "LAIP Article Data (read-only)",
+    "description": "Public, read-only access to the Latest AI Prompts article library.",
+    "version": "1.0.0"
+  },
+  "servers": [
+    { "url": "https://latestaiprompts-article-generator-backend.onrender.com" }
+  ],
+  "paths": {
+    "/api/public/export-index": {
+      "get": {
+        "operationId": "getArticleIndex",
+        "summary": "List all articles (slug, title, publishDate)",
+        "description": "Returns the live article index. Use for article research and to avoid duplicate topics.",
+        "responses": {
+          "200": {
+            "description": "Array of articles",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "slug": { "type": "string" },
+                      "title": { "type": "string" },
+                      "publishDate": { "type": "string" }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/public/export-json": {
+      "get": {
+        "operationId": "getArticleCardBlocks",
+        "summary": "All articles with card blocks",
+        "description": "Returns the live full export: every article with url, cover, shortDesc and cardBlocks (related, trending, footer, sidebar).",
+        "responses": {
+          "200": {
+            "description": "Array of articles with card blocks",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "slug": { "type": "string" },
+                      "url": { "type": "string" },
+                      "title": { "type": "string" },
+                      "shortDesc": { "type": "string" },
+                      "coverUrl": { "type": "string" },
+                      "coverAlt": { "type": "string" },
+                      "cardBlocks": {
+                        "type": "object",
+                        "properties": {
+                          "related": { "type": "string" },
+                          "trending": { "type": "string" },
+                          "footer": { "type": "string" },
+                          "sidebar": { "type": "string" }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
